@@ -1,0 +1,1044 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>JavaScript Assessment Answers</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background-color: #f5f7fa;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 12px;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+            overflow: hidden;
+        }
+
+        header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 2rem;
+            text-align: center;
+        }
+
+        h1 {
+            font-size: 2.5rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .subtitle {
+            font-size: 1.1rem;
+            opacity: 0.9;
+        }
+
+        nav {
+            background: #2c3e50;
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            padding: 1rem;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+            padding: 0.8rem 1.5rem;
+            margin: 0 5px;
+            border-radius: 6px;
+            transition: all 0.3s ease;
+        }
+
+        nav a:hover {
+            background: #34495e;
+            transform: translateY(-2px);
+        }
+
+        .content {
+            padding: 2rem;
+        }
+
+        .section {
+            margin-bottom: 3rem;
+            padding-bottom: 2rem;
+            border-bottom: 2px solid #eaeaea;
+        }
+
+        .section:last-child {
+            border-bottom: none;
+        }
+
+        h2 {
+            color: #2c3e50;
+            font-size: 1.8rem;
+            margin-bottom: 1.5rem;
+            padding-bottom: 0.5rem;
+            border-bottom: 3px solid #3498db;
+            display: inline-block;
+        }
+
+        .question {
+            background: #f8f9fa;
+            border-left: 4px solid #3498db;
+            padding: 1.2rem;
+            margin-bottom: 1.2rem;
+            border-radius: 0 8px 8px 0;
+            transition: transform 0.2s ease;
+        }
+
+        .question:hover {
+            transform: translateX(5px);
+        }
+
+        .q-number {
+            display: inline-block;
+            background: #3498db;
+            color: white;
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            text-align: center;
+            line-height: 30px;
+            margin-right: 10px;
+            font-weight: bold;
+        }
+
+        .q-text {
+            font-weight: 600;
+            margin-bottom: 10px;
+            color: #2c3e50;
+        }
+
+        .answer {
+            background: #e8f5e9;
+            padding: 1rem;
+            margin-top: 0.8rem;
+            border-radius: 6px;
+            border-left: 3px solid #4caf50;
+        }
+
+        .code {
+            background: #2c3e50;
+            color: #ecf0f1;
+            padding: 1.2rem;
+            border-radius: 8px;
+            margin: 0.8rem 0;
+            font-family: 'Courier New', monospace;
+            overflow-x: auto;
+            white-space: pre-wrap;
+            border-left: 4px solid #e74c3c;
+        }
+
+        .code-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 0.5rem;
+            color: #95a5a6;
+            font-size: 0.9rem;
+        }
+
+        .copy-btn {
+            background: #3498db;
+            color: white;
+            border: none;
+            padding: 5px 10px;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 0.8rem;
+            transition: background 0.3s;
+        }
+
+        .copy-btn:hover {
+            background: #2980b9;
+        }
+
+        .highlight {
+            color: #e74c3c;
+            font-weight: bold;
+        }
+
+        .note {
+            background: #fff8e1;
+            padding: 1rem;
+            border-radius: 6px;
+            margin: 1rem 0;
+            border-left: 4px solid #ffc107;
+        }
+
+        footer {
+            text-align: center;
+            padding: 1.5rem;
+            background: #2c3e50;
+            color: white;
+            margin-top: 2rem;
+        }
+
+        @media (max-width: 768px) {
+            body {
+                padding: 10px;
+            }
+            
+            h1 {
+                font-size: 2rem;
+            }
+            
+            .content {
+                padding: 1rem;
+            }
+            
+            nav {
+                flex-direction: column;
+                align-items: center;
+            }
+            
+            nav a {
+                margin: 5px 0;
+                width: 90%;
+                text-align: center;
+            }
+        }
+
+        /* Print styles */
+        @media print {
+            nav, footer, .copy-btn {
+                display: none;
+            }
+            
+            .container {
+                box-shadow: none;
+            }
+            
+            .question {
+                page-break-inside: avoid;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>JavaScript Assessment Answers</h1>
+            <p class="subtitle">Complete solutions with code examples</p>
+        </header>
+
+        <nav>
+            <a href="#section-a">Conditional Statements</a>
+            <a href="#section-b">Loops</a>
+            <a href="#section-c">Boolean Data Type</a>
+            <a href="#section-d">Increment/Decrement</a>
+            <a href="#section-e">Mixed Questions</a>
+        </nav>
+
+        <div class="content">
+            <!-- SECTION A -->
+            <section id="section-a" class="section">
+                <h2>Section A: Conditional Statements</h2>
+                
+                <div class="question">
+                    <div class="q-number">1</div>
+                    <div class="q-text">What is a conditional statement in JavaScript?</div>
+                    <div class="answer">A conditional statement is used to perform different actions based on different conditions.</div>
+                </div>
+
+                <div class="question">
+                    <div class="q-number">2</div>
+                    <div class="q-text">List the different types of conditional statements available in JavaScript.</div>
+                    <div class="answer">if, if...else, else if, and switch</div>
+                </div>
+
+                <div class="question">
+                    <div class="q-number">3</div>
+                    <div class="q-text">Write the general syntax of an if statement in JavaScript.</div>
+                    <div class="code">
+<div class="code-header">
+    <span>JavaScript Syntax</span>
+    <button class="copy-btn" onclick="copyCode(this)">Copy</button>
+</div>
+if (condition) {
+    // code to execute if condition is true
+}
+                    </div>
+                </div>
+
+                <div class="question">
+                    <div class="q-number">4</div>
+                    <div class="q-text">Explain the difference between if and if...else statements.</div>
+                    <div class="answer"><span class="highlight">if</span> executes code only when the condition is true. <span class="highlight">if...else</span> provides an alternative block to execute when the condition is false.</div>
+                </div>
+
+                <div class="question">
+                    <div class="q-number">5</div>
+                    <div class="q-text">What is the purpose of the else if statement?</div>
+                    <div class="answer">It allows testing of multiple conditions in sequence.</div>
+                </div>
+
+                <div class="question">
+                    <div class="q-number">6</div>
+                    <div class="q-text">Write a JavaScript code snippet that checks if a number is positive, negative, or zero.</div>
+                    <div class="code">
+<div class="code-header">
+    <span>JavaScript Code</span>
+    <button class="copy-btn" onclick="copyCode(this)">Copy</button>
+</div>
+function checkNumber(num) {
+    if (num > 0) {
+        console.log("Positive");
+    } else if (num < 0) {
+        console.log("Negative");
+    } else {
+        console.log("Zero");
+    }
+}
+
+// Example usage
+checkNumber(5);   // Output: Positive
+checkNumber(-3);  // Output: Negative
+checkNumber(0);   // Output: Zero
+                    </div>
+                </div>
+
+                <div class="question">
+                    <div class="q-number">7</div>
+                    <div class="q-text">What happens if none of the conditions in an if...else if block is true?</div>
+                    <div class="answer">The <span class="highlight">else</span> block (if present) executes. If there's no <span class="highlight">else</span> block, nothing happens.</div>
+                </div>
+
+                <div class="question">
+                    <div class="q-number">8</div>
+                    <div class="q-text">Explain the use of the switch statement in JavaScript.</div>
+                    <div class="answer">The switch statement evaluates an expression and executes code based on matching cases. It's useful when you have multiple discrete values to compare.</div>
+                </div>
+
+                <div class="question">
+                    <div class="q-number">9</div>
+                    <div class="q-text">State two differences between switch and if...else statements.</div>
+                    <div class="answer">
+                        <ol>
+                            <li><span class="highlight">switch</span> is better for multiple discrete values; <span class="highlight">if...else</span> is better for ranges</li>
+                            <li><span class="highlight">switch</span> uses <span class="highlight">break</span> to prevent fall-through; <span class="highlight">if...else</span> does not</li>
+                        </ol>
+                    </div>
+                </div>
+
+                <div class="question">
+                    <div class="q-number">10</div>
+                    <div class="q-text">Write a JavaScript program that uses a switch statement to display the day of the week.</div>
+                    <div class="code">
+<div class="code-header">
+    <span>JavaScript Code</span>
+    <button class="copy-btn" onclick="copyCode(this)">Copy</button>
+</div>
+function getDayName(dayNumber) {
+    let dayName;
+    
+    switch(dayNumber) {
+        case 1:
+            dayName = "Monday";
+            break;
+        case 2:
+            dayName = "Tuesday";
+            break;
+        case 3:
+            dayName = "Wednesday";
+            break;
+        case 4:
+            dayName = "Thursday";
+            break;
+        case 5:
+            dayName = "Friday";
+            break;
+        case 6:
+            dayName = "Saturday";
+            break;
+        case 7:
+            dayName = "Sunday";
+            break;
+        default:
+            dayName = "Invalid day";
+    }
+    
+    return dayName;
+}
+
+// Example usage
+console.log(getDayName(1));  // Output: Monday
+console.log(getDayName(3));  // Output: Wednesday
+console.log(getDayName(8));  // Output: Invalid day
+                    </div>
+                </div>
+            </section>
+
+            <!-- SECTION B -->
+            <section id="section-b" class="section">
+                <h2>Section B: Loops</h2>
+                
+                <div class="question">
+                    <div class="q-number">11</div>
+                    <div class="q-text">What is a loop in JavaScript?</div>
+                    <div class="answer">A loop repeats a block of code until a specified condition is met.</div>
+                </div>
+
+                <div class="question">
+                    <div class="q-number">12</div>
+                    <div class="q-text">Mention three types of loops used in JavaScript.</div>
+                    <div class="answer">for, while, and do...while</div>
+                </div>
+
+                <div class="question">
+                    <div class="q-number">13</div>
+                    <div class="q-text">Write the syntax of a for loop.</div>
+                    <div class="code">
+<div class="code-header">
+    <span>JavaScript Syntax</span>
+    <button class="copy-btn" onclick="copyCode(this)">Copy</button>
+</div>
+for (initialization; condition; update) {
+    // code to execute
+}
+
+// Example
+for (let i = 0; i < 5; i++) {
+    console.log(i);
+}
+                    </div>
+                </div>
+
+                <div class="question">
+                    <div class="q-number">14</div>
+                    <div class="q-text">When is a while loop preferred over a for loop?</div>
+                    <div class="answer">A while loop is preferred when the number of iterations is unknown before the loop starts.</div>
+                </div>
+
+                <div class="question">
+                    <div class="q-number">15</div>
+                    <div class="q-text">Write the syntax of a while loop.</div>
+                    <div class="code">
+<div class="code-header">
+    <span>JavaScript Syntax</span>
+    <button class="copy-btn" onclick="copyCode(this)">Copy</button>
+</div>
+while (condition) {
+    // code to execute
+}
+
+// Example
+let i = 0;
+while (i < 5) {
+    console.log(i);
+    i++;
+}
+                    </div>
+                </div>
+
+                <div class="question">
+                    <div class="q-number">16</div>
+                    <div class="q-text">Explain the difference between while and do...while loops.</div>
+                    <div class="answer"><span class="highlight">while</span> checks the condition first, then executes the code if true. <span class="highlight">do...while</span> executes the code once first, then checks the condition.</div>
+                </div>
+
+                <div class="question">
+                    <div class="q-number">17</div>
+                    <div class="q-text">Write a JavaScript program that prints numbers from 1 to 10 using a loop.</div>
+                    <div class="code">
+<div class="code-header">
+    <span>JavaScript Code</span>
+    <button class="copy-btn" onclick="copyCode(this)">Copy</button>
+</div>
+// Using for loop
+console.log("Using for loop:");
+for (let i = 1; i <= 10; i++) {
+    console.log(i);
+}
+
+// Using while loop
+console.log("\nUsing while loop:");
+let j = 1;
+while (j <= 10) {
+    console.log(j);
+    j++;
+}
+                    </div>
+                </div>
+
+                <div class="question">
+                    <div class="q-number">18</div>
+                    <div class="q-text">What is an infinite loop?</div>
+                    <div class="answer">An infinite loop is a loop that never stops because the condition never becomes false.</div>
+                </div>
+
+                <div class="question">
+                    <div class="q-number">19</div>
+                    <div class="q-text">Give one example of a situation that may cause an infinite loop.</div>
+                    <div class="code">
+<div class="code-header">
+    <span>JavaScript Code</span>
+    <button class="copy-btn" onclick="copyCode(this)">Copy</button>
+</div>
+// Example 1: Missing increment
+let i = 0;
+while (i < 5) {
+    console.log(i);
+    // Forgot to increment i
+    // i++; // This would fix it
+}
+
+// Example 2: Always true condition
+while (true) {
+    console.log("This will run forever");
+}
+                    </div>
+                </div>
+
+                <div class="question">
+                    <div class="q-number">20</div>
+                    <div class="q-text">How can an infinite loop be avoided in JavaScript?</div>
+                    <div class="answer">Ensure the loop condition eventually becomes false by properly updating loop variables.</div>
+                </div>
+
+                <div class="question">
+                    <div class="q-number">21</div>
+                    <div class="q-text">What is the use of the break statement in a loop?</div>
+                    <div class="answer">The break statement immediately exits the loop, even if the condition is still true.</div>
+                </div>
+
+                <div class="question">
+                    <div class="q-number">22</div>
+                    <div class="q-text">What is the function of the continue statement?</div>
+                    <div class="answer">The continue statement skips the current iteration and continues with the next iteration of the loop.</div>
+                </div>
+
+                <div class="question">
+                    <div class="q-number">23</div>
+                    <div class="q-text">Write a JavaScript program that skips even numbers between 1 and 10.</div>
+                    <div class="code">
+<div class="code-header">
+    <span>JavaScript Code</span>
+    <button class="copy-btn" onclick="copyCode(this)">Copy</button>
+</div>
+console.log("Odd numbers between 1 and 10:");
+
+// Using continue statement
+for (let i = 1; i <= 10; i++) {
+    if (i % 2 === 0) {  // Check if number is even
+        continue;       // Skip even numbers
+    }
+    console.log(i);
+}
+
+// Alternative without continue
+console.log("\nAlternative approach:");
+for (let i = 1; i <= 10; i++) {
+    if (i % 2 !== 0) {  // Check if number is odd
+        console.log(i);
+    }
+}
+                    </div>
+                </div>
+
+                <div class="question">
+                    <div class="q-number">24</div>
+                    <div class="q-text">What will happen if the loop condition is false at the beginning of a while loop?</div>
+                    <div class="answer">The loop body will never execute.</div>
+                </div>
+
+                <div class="question">
+                    <div class="q-number">25</div>
+                    <div class="q-text">State one real-life example where loops are useful.</div>
+                    <div class="answer">Processing a list of users in a database, displaying products in an e-commerce site, or calculating totals in a shopping cart.</div>
+                </div>
+            </section>
+
+            <!-- SECTION C -->
+            <section id="section-c" class="section">
+                <h2>Section C: Boolean Data Type and Boolean Expressions</h2>
+                
+                <div class="question">
+                    <div class="q-number">26</div>
+                    <div class="q-text">What is a Boolean data type in JavaScript?</div>
+                    <div class="answer">A Boolean data type represents one of two values: <span class="highlight">true</span> or <span class="highlight">false</span>.</div>
+                </div>
+
+                <div class="question">
+                    <div class="q-number">27</div>
+                    <div class="q-text">State the two Boolean values supported in JavaScript.</div>
+                    <div class="answer"><span class="highlight">true</span> and <span class="highlight">false</span></div>
+                </div>
+
+                <div class="question">
+                    <div class="q-number">28</div>
+                    <div class="q-text">What is a Boolean expression?</div>
+                    <div class="answer">A Boolean expression is an expression that evaluates to either <span class="highlight">true</span> or <span class="highlight">false</span>.</div>
+                </div>
+
+                <div class="question">
+                    <div class="q-number">29</div>
+                    <div class="q-text">Give two examples of Boolean expressions.</div>
+                    <div class="answer">
+                        <ol>
+                            <li><span class="highlight">5 > 3</span> (evaluates to true)</li>
+                            <li><span class="highlight">age >= 18</span> (evaluates to true if age is 18 or more)</li>
+                        </ol>
+                    </div>
+                </div>
+
+                <div class="question">
+                    <div class="q-number">30</div>
+                    <div class="q-text">Explain the use of logical operators in Boolean expressions.</div>
+                    <div class="answer">Logical operators (<span class="highlight">&&</span>, <span class="highlight">||</span>, <span class="highlight">!</span>) are used to combine or invert Boolean values to form more complex conditions.</div>
+                </div>
+
+                <div class="question">
+                    <div class="q-number">31</div>
+                    <div class="q-text">List the logical operators used in JavaScript.</div>
+                    <div class="answer">AND (<span class="highlight">&&</span>), OR (<span class="highlight">||</span>), and NOT (<span class="highlight">!</span>)</div>
+                </div>
+
+                <div class="question">
+                    <div class="q-number">32</div>
+                    <div class="q-text">What is the result of true && false?</div>
+                    <div class="answer"><span class="highlight">false</span> (AND returns true only if both operands are true)</div>
+                </div>
+
+                <div class="question">
+                    <div class="q-number">33</div>
+                    <div class="q-text">What is the result of true || false?</div>
+                    <div class="answer"><span class="highlight">true</span> (OR returns true if at least one operand is true)</div>
+                </div>
+
+                <div class="question">
+                    <div class="q-number">34</div>
+                    <div class="q-text">What does the logical NOT (!) operator do?</div>
+                    <div class="answer">The NOT operator inverts the Boolean value (<span class="highlight">!true</span> becomes <span class="highlight">false</span>, <span class="highlight">!false</span> becomes <span class="highlight">true</span>).</div>
+                </div>
+
+                <div class="question">
+                    <div class="q-number">35</div>
+                    <div class="q-text">Write a JavaScript expression that checks if a number is greater than 10 and less than 50.</div>
+                    <div class="code">
+<div class="code-header">
+    <span>JavaScript Code</span>
+    <button class="copy-btn" onclick="copyCode(this)">Copy</button>
+</div>
+function isBetween10And50(number) {
+    return number > 10 && number < 50;
+}
+
+// Example usage
+console.log(isBetween10And50(25));  // Output: true
+console.log(isBetween10And50(5));   // Output: false
+console.log(isBetween10And50(10));  // Output: false
+console.log(isBetween10And50(50));  // Output: false
+                    </div>
+                </div>
+            </section>
+
+            <!-- SECTION D -->
+            <section id="section-d" class="section">
+                <h2>Section D: Increment/Decrement Operators</h2>
+                
+                <div class="question">
+                    <div class="q-number">36</div>
+                    <div class="q-text">What is an increment operator in JavaScript?</div>
+                    <div class="answer">The increment operator (<span class="highlight">++</span>) increases a number by 1.</div>
+                </div>
+
+                <div class="question">
+                    <div class="q-number">37</div>
+                    <div class="q-text">Explain the decrement operator with an example.</div>
+                    <div class="code">
+<div class="code-header">
+    <span>JavaScript Code</span>
+    <button class="copy-btn" onclick="copyCode(this)">Copy</button>
+</div>
+let x = 10;
+x--;  // Decrement x by 1
+console.log(x);  // Output: 9
+
+let y = 5;
+let z = y--;     // Postfix decrement
+console.log(z);  // Output: 5 (original value)
+console.log(y);  // Output: 4 (decremented value)
+                    </div>
+                </div>
+
+                <div class="question">
+                    <div class="q-number">38</div>
+                    <div class="q-text">What is the difference between prefix and postfix increment operators?</div>
+                    <div class="answer">
+                        <ul>
+                            <li><span class="highlight">Prefix (++x)</span>: Increments first, then returns the new value</li>
+                            <li><span class="highlight">Postfix (x++)</span>: Returns the original value first, then increments</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="question">
+                    <div class="q-number">39</div>
+                    <div class="q-text">Illustrate the use of the prefix increment operator with a code example.</div>
+                    <div class="code">
+<div class="code-header">
+    <span>JavaScript Code</span>
+    <button class="copy-btn" onclick="copyCode(this)">Copy</button>
+</div>
+let a = 5;
+let b = ++a;  // Prefix: increment a first, then assign to b
+
+console.log("a =", a);  // Output: a = 6
+console.log("b =", b);  // Output: b = 6
+
+// Another example
+let count = 0;
+while (++count <= 3) {
+    console.log("Iteration:", count);
+}
+// Output:
+// Iteration: 1
+// Iteration: 2
+// Iteration: 3
+                    </div>
+                </div>
+
+                <div class="question">
+                    <div class="q-number">40</div>
+                    <div class="q-text">Illustrate the use of the postfix increment operator with a code example.</div>
+                    <div class="code">
+<div class="code-header">
+    <span>JavaScript Code</span>
+    <button class="copy-btn" onclick="copyCode(this)">Copy</button>
+</div>
+let a = 5;
+let b = a++;  // Postfix: assign original value to b, then increment a
+
+console.log("a =", a);  // Output: a = 6
+console.log("b =", b);  // Output: b = 5
+
+// Another example
+let count = 0;
+while (count++ < 3) {
+    console.log("Current count:", count);
+}
+// Output:
+// Current count: 1
+// Current count: 2
+// Current count: 3
+                    </div>
+                </div>
+
+                <div class="question">
+                    <div class="q-number">41</div>
+                    <div class="q-text">What will be the output of the following code? let x = 5; let y = x++; console.log(y);</div>
+                    <div class="code">
+<div class="code-header">
+    <span>JavaScript Code</span>
+    <button class="copy-btn" onclick="copyCode(this)">Copy</button>
+</div>
+let x = 5;
+let y = x++;  // Postfix: y gets 5, then x becomes 6
+console.log(y);  // Output: 5
+                    </div>
+                </div>
+
+                <div class="question">
+                    <div class="q-number">42</div>
+                    <div class="q-text">What will be the value of x after executing the code in Question 41?</div>
+                    <div class="answer"><span class="highlight">x = 6</span> (it was incremented after the assignment)</div>
+                </div>
+
+                <div class="question">
+                    <div class="q-number">43</div>
+                    <div class="q-text">What will be the output of the following code? let a = 10; let b = ++a; console.log(b);</div>
+                    <div class="code">
+<div class="code-header">
+    <span>JavaScript Code</span>
+    <button class="copy-btn" onclick="copyCode(this)">Copy</button>
+</div>
+let a = 10;
+let b = ++a;  // Prefix: a becomes 11 first, then b gets 11
+console.log(b);  // Output: 11
+                    </div>
+                </div>
+
+                <div class="question">
+                    <div class="q-number">44</div>
+                    <div class="q-text">Explain why the output differs between prefix and postfix operators.</div>
+                    <div class="answer">Postfix returns the original value before incrementing, while prefix increments first and returns the new value.</div>
+                </div>
+
+                <div class="question">
+                    <div class="q-number">45</div>
+                    <div class="q-text">Write a JavaScript program that demonstrates both prefix and postfix decrement operators.</div>
+                    <div class="code">
+<div class="code-header">
+    <span>JavaScript Code</span>
+    <button class="copy-btn" onclick="copyCode(this)">Copy</button>
+</div>
+console.log("Prefix Decrement (--x):");
+let x = 5;
+let result1 = --x;  // Prefix: decrement first, then assign
+console.log("result1 =", result1);  // Output: 4
+console.log("x =", x);              // Output: 4
+
+console.log("\nPostfix Decrement (x--):");
+let y = 5;
+let result2 = y--;  // Postfix: assign first, then decrement
+console.log("result2 =", result2);  // Output: 5
+console.log("y =", y);              // Output: 4
+
+console.log("\nCombined Example:");
+let counter = 10;
+
+console.log("Original counter:", counter);          // 10
+console.log("Prefix decrement:", --counter);       // 9
+console.log("After prefix:", counter);             // 9
+console.log("Postfix decrement:", counter--);      // 9
+console.log("After postfix:", counter);            // 8
+                    </div>
+                </div>
+            </section>
+
+            <!-- SECTION E -->
+            <section id="section-e" class="section">
+                <h2>Section E: Mixed Questions</h2>
+                
+                <div class="question">
+                    <div class="q-number">46</div>
+                    <div class="q-text">Write a JavaScript program that uses a loop and a conditional statement to print all odd numbers between 1 and 20.</div>
+                    <div class="code">
+<div class="code-header">
+    <span>JavaScript Code</span>
+    <button class="copy-btn" onclick="copyCode(this)">Copy</button>
+</div>
+console.log("Odd numbers between 1 and 20:");
+
+// Method 1: Using for loop with if statement
+for (let i = 1; i <= 20; i++) {
+    if (i % 2 !== 0) {
+        console.log(i);
+    }
+}
+
+console.log("\nAlternative: Increment by 2");
+// Method 2: More efficient - increment by 2
+for (let i = 1; i <= 20; i += 2) {
+    console.log(i);
+}
+
+console.log("\nUsing while loop:");
+// Method 3: Using while loop
+let num = 1;
+while (num <= 20) {
+    if (num % 2 !== 0) {
+        console.log(num);
+    }
+    num++;
+}
+                    </div>
+                </div>
+
+                <div class="question">
+                    <div class="q-number">47</div>
+                    <div class="q-text">Write a JavaScript program that checks whether a number is even or odd using a conditional statement.</div>
+                    <div class="code">
+<div class="code-header">
+    <span>JavaScript Code</span>
+    <button class="copy-btn" onclick="copyCode(this)">Copy</button>
+</div>
+function checkEvenOdd(number) {
+    if (number % 2 === 0) {
+        return "Even";
+    } else {
+        return "Odd";
+    }
+}
+
+// Test the function
+console.log("Testing even/odd checker:");
+console.log("5 is", checkEvenOdd(5));    // Output: Odd
+console.log("12 is", checkEvenOdd(12));  // Output: Even
+console.log("0 is", checkEvenOdd(0));    // Output: Even
+console.log("-7 is", checkEvenOdd(-7));  // Output: Odd
+
+// Alternative using ternary operator
+function checkEvenOddTernary(number) {
+    return number % 2 === 0 ? "Even" : "Odd";
+}
+
+console.log("\nUsing ternary operator:");
+console.log("8 is", checkEvenOddTernary(8));  // Output: Even
+                    </div>
+                </div>
+
+                <div class="question">
+                    <div class="q-number">48</div>
+                    <div class="q-text">Write a JavaScript program that counts from 1 to 5 using a do...while loop.</div>
+                    <div class="code">
+<div class="code-header">
+    <span>JavaScript Code</span>
+    <button class="copy-btn" onclick="copyCode(this)">Copy</button>
+</div>
+console.log("Counting 1 to 5 using do...while loop:");
+
+let count = 1;
+
+do {
+    console.log("Count:", count);
+    count++;
+} while (count <= 5);
+
+console.log("\nLoop finished!");
+
+// Example showing do...while always runs at least once
+console.log("\nDemonstrating do...while runs at least once:");
+
+let x = 10;
+do {
+    console.log("This will print once even though x > 5");
+} while (x <= 5);
+                    </div>
+                </div>
+
+                <div class="question">
+                    <div class="q-number">49</div>
+                    <div class="q-text">Write a JavaScript condition that evaluates to true when a variable age is greater than or equal to 18.</div>
+                    <div class="code">
+<div class="code-header">
+    <span>JavaScript Code</span>
+    <button class="copy-btn" onclick="copyCode(this)">Copy</button>
+</div>
+function canVote(age) {
+    return age >= 18;
+}
+
+// Usage examples
+console.log("Age 16 can vote?", canVote(16));  // Output: false
+console.log("Age 18 can vote?", canVote(18));  // Output: true
+console.log("Age 25 can vote?", canVote(25));  // Output: true
+
+// Using in an if statement
+function checkDrivingEligibility(age) {
+    if (age >= 18) {
+        console.log("Eligible for driving license");
+    } else {
+        console.log("Not eligible for driving license");
+    }
+}
+
+checkDrivingEligibility(16);  // Output: Not eligible
+checkDrivingEligibility(20);  // Output: Eligible
+                    </div>
+                </div>
+
+                <div class="question">
+                    <div class="q-number">50</div>
+                    <div class="q-text">Explain how Boolean values are used in controlling the flow of a JavaScript program.</div>
+                    <div class="answer">
+                        <p>Boolean values control program flow by determining which code blocks execute in:</p>
+                        <ol>
+                            <li><span class="highlight">Conditional Statements</span>: if, else if, else execute based on Boolean conditions</li>
+                            <li><span class="highlight">Loops</span>: while, do...while, for loops continue based on Boolean conditions</li>
+                            <li><span class="highlight">Switch Statements</span>: Case matching can be based on Boolean logic</li>
+                            <li><span class="highlight">Ternary Operators</span>: Condition ? value1 : value2 uses Boolean evaluation</li>
+                        </ol>
+                        <div class="note">
+                            <strong>Example:</strong> In <span class="highlight">if (isLoggedIn && hasPermission) { ... }</span>, both conditions must be true for the code block to execute.
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <div class="note">
+                <strong>📝 Note:</strong> All code examples are executable JavaScript. You can copy and paste them into your browser's console or a JavaScript file to test them.
+            </div>
+        </div>
+
+        <footer>
+            <p>JavaScript Assessment Answers | Complete Reference Guide</p>
+            <p>All code examples are ready to use and test</p>
+        </footer>
+    </div>
+
+    <script>
+        // Function to copy code to clipboard
+        function copyCode(button) {
+            const codeBlock = button.parentElement.parentElement;
+            const code = codeBlock.textContent;
+            
+            // Remove the header text from the code
+            const lines = code.split('\n');
+            const codeContent = lines.slice(1).join('\n').trim();
+            
+            navigator.clipboard.writeText(codeContent).then(() => {
+                const originalText = button.textContent;
+                button.textContent = "Copied!";
+                button.style.background = "#27ae60";
+                
+                setTimeout(() => {
+                    button.textContent = originalText;
+                    button.style.background = "#3498db";
+                }, 2000);
+            }).catch(err => {
+                console.error('Failed to copy: ', err);
+                button.textContent = "Failed!";
+                button.style.background = "#e74c3c";
+            });
+        }
+
+        // Smooth scrolling for navigation links
+        document.querySelectorAll('nav a').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                e.preventDefault();
+                const targetId = this.getAttribute('href');
+                const targetElement = document.querySelector(targetId);
+                
+                if (targetElement) {
+                    window.scrollTo({
+                        top: targetElement.offsetTop - 80,
+                        behavior: 'smooth'
+                    });
+                }
+            });
+        });
+
+        // Add active class to current section in navigation
+        window.addEventListener('scroll', () => {
+            const sections = document.querySelectorAll('.section');
+            const navLinks = document.querySelectorAll('nav a');
+            
+            let currentSection = '';
+            
+            sections.forEach(section => {
+                const sectionTop = section.offsetTop - 100;
+                const sectionHeight = section.clientHeight;
+                
+                if (window.scrollY >= sectionTop && window.scrollY < sectionTop + sectionHeight) {
+                    currentSection = section.getAttribute('id');
+                }
+            });
+            
+            navLinks.forEach(link => {
+                link.style.background = '';
+                if (link.getAttribute('href') === `#${currentSection}`) {
+                    link.style.background = '#3498db';
+                }
+            });
+        });
+    </script>
+</body>
+</html>
